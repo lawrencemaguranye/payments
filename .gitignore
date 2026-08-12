@@ -17,3 +17,9 @@ runbooks/*
 # local vector store - rebuildable via `payments index`
 .index/*
 !.index/.gitkeep
+
+# node deps pulled in for the design detector; not part of the project
+node_modules/
+
+# design-review screenshots, regenerated on demand
+.impeccable/
