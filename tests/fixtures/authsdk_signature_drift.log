@@ -1,0 +1,34 @@
+[Aug 18 14h55:49.918] - [TRANMGR] Transaction request received (switch key: 000000123456)
+[Aug 18 14h55:49.921] - [AUTHSDK] CALL STORED PROC otp_get_crd_and_acc_w_bal 
+{call otp_get_crd_and_acc_w_bal(?,?,?,?,?,?,?,?,?,?)} (no switch key)
+stack trace 
+java.lang.Exception
+	at postilion.postcard.authorizers.PostCardCommandCentre.debugOutput(PostCardCommandCentre.java:313)
+	at postilion.postcard.authorizers.PostCardCommandCentre.debugOutput(PostCardCommandCentre.java:239)
+	at postilion.postcard.InfrastructureToolbox.prepareStoredProc(InfrastructureToolbox.java:926)
+	at postilion.postcard.authorizers.services.standard.ServiceProviderPostCard.retrieveCardAndAccountWithBalances(ServiceProviderPostCard.java:1973)
+	at postilion.postcard.authorizers.AuthorizerPostCard.authorizeRequestOnline(AuthorizerPostCard.java:375)
+	at postilion.realtime.sdk.util.Processor.run(Processor.java:216)
+[Aug 18 14h55:49.933] - [AUTHSDK] CALL STORED PROC otp_get_crd_details_1 
+{call otp_get_crd_details_1(?,?,?,?,?,?,?,?)} (no switch key)
+stack trace 
+java.lang.Exception
+	at postilion.postcard.authorizers.PostCardCommandCentre.debugOutput(PostCardCommandCentre.java:313)
+	at postilion.postcard.InfrastructureToolbox.prepareStoredProc(InfrastructureToolbox.java:926)
+	at postilion.postcard.authorizers.services.standard.ServiceProviderPostCard.retrieveCardAndAccountWithBalances(ServiceProviderPostCard.java:2150)
+	at postilion.realtime.sdk.util.Processor.run(Processor.java:216)
+[Aug 18 14h55:49.949] - Error event 3 
+A database operation failed and the following exception was thrown: 
+A SQLException was generated consisting of 1 chained exceptions.  The exceptions are listed in chronological order.
+Chained SQLException: 1
+com.microsoft.sqlserver.jdbc.SQLServerException: Procedure or function otp_get_crd_details_1 has too many arguments specified.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.execute(SQLServerPreparedStatement.java:544)
+	at postilion.realtime.sdk.jdbc.TransparentPreparedStatementProxy.execute(TransparentPreparedStatementProxy.java:106)
+	at postilion.realtime.sdk.jdbc.TimingCallableStatement.execute(TimingCallableStatement.java:92)
+	at postilion.postcard.authorizers.services.standard.ServiceProviderPostCard.retrieveCardAndAccountWithBalances(ServiceProviderPostCard.java:2155)
+	at postilion.postcard.perfmon.ProfilingIssuerServiceProvider.retrieveCardAndAccountWithBalances(ProfilingIssuerServiceProvider.java:163)
+	at postilion.postcard.authorizers.cardaccountproxies.standard.CardProxy.getAccountWithBalances(CardProxy.java:1706)
+	at postilion.postcard.authorizers.AuthorizerPostCard.getCardAndAccount(AuthorizerPostCard.java:9328)
+	at postilion.realtime.sdk.util.Processor.run(Processor.java:216)
+[Aug 18 14h55:50.004] - [TRANMGR] Transaction declined (switch key: 000000123456)
