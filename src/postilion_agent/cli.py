@@ -1,3 +1,5 @@
+import json
+import sys
 from pathlib import Path
 
 import typer
@@ -45,6 +47,31 @@ def index() -> None:
         typer.echo(f"Skipped:   {len(report.skipped)}")
         for path, reason in report.skipped:
             typer.echo(f"  - {path}: {reason}")
+
+
+@app.command()
+def trace(
+    path: Path | None = typer.Argument(None, help="Trace file to read. Omit (or pass -) to read stdin."),
+    as_json: bool = typer.Option(False, "--json", help="Emit structured JSON instead of a readable summary."),
+    show_unset: bool = typer.Option(False, "--show-unset", help="Include fields the trace logged as <not set>."),
+) -> None:
+    """Decode a Postilion ATM device-message trace into annotated fields."""
+    from postilion_agent.trace import format_message, message_to_dict, parse_trace
+
+    text = sys.stdin.read() if path is None or str(path) == "-" else path.read_text()
+    messages = parse_trace(text)
+    if not messages:
+        typer.echo("No message blocks found - expected a line like '[<time>] - Message to [...]'.", err=True)
+        raise typer.Exit(code=1)
+
+    if as_json:
+        typer.echo(json.dumps([message_to_dict(m) for m in messages], indent=2))
+        return
+
+    for index, message in enumerate(messages):
+        if index:
+            typer.echo("")
+        typer.echo(format_message(message, show_unset=show_unset))
 
 
 if __name__ == "__main__":

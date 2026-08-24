@@ -1,0 +1,24 @@
+# Sanitized sample: NDC transaction reply written to an ATM (terminal id, name and IP replaced).
+[Aug 24 12h27:41.960] - Message to [00090009, 00090009, Branch Lobby ATM] [10.0.0.10,64470] (online delivery) 
+[None       n   001 M] : 'message class' = [4]
+[VAR:..0x1C b   001 O] : 'response flag' = <not set>
+[VAR:..0x1C b   009 O] : 'LUNO' = <not set>
+[VAR:..0x1C an  008 O] : 'message sequence number' = <not set>
+[Fix:'0'__  b   003 M] : 'next state id' = *[30]
+[VAR:..0x1C b   000 O] : 'fs 2' = <not set>
+[Fix:'0'__  n   002 M] : 'notes 1' = [0]
+[Fix:'0'__  n   002 M] : 'notes 2' = [0]
+[Fix:'0'__  n   002 M] : 'notes 3' = [0]
+[Fix:'0'__  n   002 M] : 'notes 4' = [0]
+[VAR:..0x1C b   000 O] : 'fs 3' = <not set>
+[Fix:'0'__  n   004 M] : 'trans serial number' = [67]
+[None       ans 001 M] : 'function id' = [5]
+[VAR:..     ans 006 M] : 'screen number' = [000]
+[VAR:..0x1C b   000 O] : 'screen data' = *[**************]
+[None       ans 001 M] : 'message coord number' = [8]
+[None       n   001 M] : 'retain card' = [0]
+REPEAT: 'repeat print'
+  iteration 0:
+    [None       ans 001 M] : 'printer flag' = [0]
+    [VAR:..0x1D b   899 O] : 'printer data' = <not set>
+END
